@@ -1,25 +1,23 @@
-'use strict';
-
-const process = require('node:process');
-const {once} = require('node:events');
-const os = require('node:os');
-const {join} = require('node:path');
-const fs = require('node:fs');
-
-const {
+import process from 'node:process';
+import {once} from 'node:events';
+import os from 'node:os';
+import {join, dirname} from 'node:path';
+import fs from 'node:fs';
+import {
     mkdir,
     readFile,
     writeFile,
-} = require('node:fs/promises');
+} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {tryCatch} from 'try-catch';
+import {test, stub} from 'supertape';
+import mockRequire from 'mock-require';
+import {read} from 'redzip';
+import {tryToCatch} from 'try-to-catch';
+import remy from '../lib/remy.js';
 
-const {tryCatch} = require('try-catch');
-const {test, stub} = require('supertape');
-const mockRequire = require('mock-require');
-const {read} = require('redzip');
-const {tryToCatch} = require('try-to-catch');
-
-const remy = require('..');
-
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 const {stopAll, reRequire} = mockRequire;
 const {assign} = Object;
 

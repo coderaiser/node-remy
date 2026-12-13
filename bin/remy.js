@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 
-'use strict';
-
-const process = require('node:process');
-const glob = require('glob');
-const remy = require('..');
+import process from 'node:process';
+import glob from 'glob';
+import remy from '../lib/remy.js';
+import info from '../package.json' with {
+    type: 'json',
+};
 
 const [arg] = process.argv.slice(2);
 
 if (/^-(v|-version)$/.test(arg))
     version();
 else if (!arg || /^-(h|-help)$/.test(arg))
-    help();
+    await help();
 else
     glob(arg, (error, files) => {
         const [name] = files;
@@ -43,13 +44,16 @@ function main(name) {
 }
 
 function version() {
-    console.log(`v${info().version}`);
+    console.log(`v${info.version}`);
 }
 
-const info = () => require('../package');
-
-function help() {
-    const bin = require('../json/bin');
+async function help() {
+    const bin = await import('../json/bin.json', {
+        with: {
+            type: 'json',
+        },
+    });
+    
     const usage = `Usage: ${info().name} [path]`;
     
     console.log(usage);
