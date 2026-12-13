@@ -1,6 +1,6 @@
 {
   "name": "remy",
-  "version": "7.0.0",
+  "version": "8.0.0",
   "type": "module",
   "description": "remove files with emitter",
   "main": "lib/remy.js",
