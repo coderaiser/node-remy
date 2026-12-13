@@ -13,7 +13,7 @@ import {tryCatch} from 'try-catch';
 import {test, stub} from 'supertape';
 import {read} from 'redzip';
 import {tryToCatch} from 'try-to-catch';
-import remy from '../lib/remy.js';
+import {remy} from '../lib/remy.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
