@@ -1,5 +1,14 @@
 # Remy [![License][LicenseIMGURL]][LicenseURL] [![NPM version][NPMIMGURL]][NPMURL] [![Build Status][BuildStatusIMGURL]][BuildStatusURL] [![Coverage Status][CoverageIMGURL]][CoverageURL]
 
+[NPMIMGURL]: https://img.shields.io/npm/v/remy.svg?style=flat
+[BuildStatusURL]: https://github.com/coderaiser/node-remy/actions?query=workflow%3A%22Node+CI%22 "Build Status"
+[BuildStatusIMGURL]: https://github.com/coderaiser/node-remy/workflows/Node%20CI/badge.svg
+[LicenseIMGURL]: https://img.shields.io/badge/license-MIT-317BF9.svg?style=flat
+[CoverageIMGURL]: https://coveralls.io/repos/coderaiser/node-remy/badge.svg?branch=master&service=github
+[NPMURL]: https://npmjs.org/package/remy "npm"
+[LicenseURL]: https://tldrlegal.com/license/mit-license "MIT License"
+[CoverageURL]: https://coveralls.io/github/coderaiser/node-remy?branch=master
+
 Remove files with emitter (also in `zip` packages).
 
 ## Global
@@ -38,7 +47,8 @@ npm i remy --save
 - `names` - `array` of file names (optional)
 
 ```js
-const remy = require('remy');
+import {remy} form 'remy';
+
 const cwd = process.cwd();
 const abortOnError = false;
 
@@ -89,12 +99,3 @@ Removing ended up
 ## License
 
 MIT
-
-[NPMIMGURL]: https://img.shields.io/npm/v/remy.svg?style=flat
-[BuildStatusURL]: https://github.com/coderaiser/node-remy/actions?query=workflow%3A%22Node+CI%22 "Build Status"
-[BuildStatusIMGURL]: https://github.com/coderaiser/node-remy/workflows/Node%20CI/badge.svg
-[LicenseIMGURL]: https://img.shields.io/badge/license-MIT-317BF9.svg?style=flat
-[CoverageIMGURL]: https://coveralls.io/repos/coderaiser/node-remy/badge.svg?branch=master&service=github
-[NPMURL]: https://npmjs.org/package/remy "npm"
-[LicenseURL]: https://tldrlegal.com/license/mit-license "MIT License"
-[CoverageURL]: https://coveralls.io/github/coderaiser/node-remy?branch=master

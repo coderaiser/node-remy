@@ -11,14 +11,12 @@ import {
 import {fileURLToPath} from 'node:url';
 import {tryCatch} from 'try-catch';
 import {test, stub} from 'supertape';
-import mockRequire from 'mock-require';
 import {read} from 'redzip';
 import {tryToCatch} from 'try-to-catch';
 import remy from '../lib/remy.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const {stopAll, reRequire} = mockRequire;
 const {assign} = Object;
 
 test('remy: no args', (t) => {
@@ -54,15 +52,11 @@ test('directory: error SOME_ERROR', async (t) => {
     
     const remove = stub().throws(mockedError);
     
-    mockRequire('redzip', {
+    const rm = remy(name, null, {
         remove,
     });
     
-    const remy = reRequire('..');
-    const rm = remy(name);
     const [error] = await once(rm, 'error');
-    
-    stopAll();
     
     t.equal(error, mockedError);
     t.end();
