@@ -1,3 +1,8 @@
+2026.12.13, v8.0.1
+
+fix:
+- 9367b6a remy: export: default -> named
+
 2026.12.13, v8.0.0
 
 feature:
