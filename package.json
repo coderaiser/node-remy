@@ -43,7 +43,7 @@
     "mock-require": "^3.0.2",
     "nodemon": "^3.1.14",
     "putout": "^42.28.0",
-    "supertape": "^8.4.1",
+    "supertape": "^13.6.2",
     "try-catch": "^3.0.0"
   },
   "engines": {
