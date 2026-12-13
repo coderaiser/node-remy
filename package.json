@@ -38,7 +38,7 @@
     "c8": "^12.0.0",
     "eslint": "^10.17.0",
     "eslint-plugin-node": "^11.0.0",
-    "eslint-plugin-putout": "^19.0.3",
+    "eslint-plugin-putout": "^32.0.0",
     "madrun": "^9.3.1",
     "mock-require": "^3.0.2",
     "nodemon": "^2.0.2",
