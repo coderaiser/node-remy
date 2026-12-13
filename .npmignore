@@ -1,4 +1,8 @@
+*.log
+*.config.*
+*.lock
+
 .*
+
 test
 coverage
-yarn-error.log

@@ -2,8 +2,10 @@
 
 'use strict';
 
-const remy = require('..');
+const process = require('node:process');
 const glob = require('glob');
+const remy = require('..');
+
 const [arg] = process.argv.slice(2);
 
 if (/^-(v|-version)$/.test(arg))
@@ -44,9 +46,7 @@ function version() {
     console.log(`v${info().version}`);
 }
 
-function info() {
-    return require('../package');
-}
+const info = () => require('../package');
 
 function help() {
     const bin = require('../json/bin');

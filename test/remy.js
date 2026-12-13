@@ -1,21 +1,22 @@
 'use strict';
 
-const {once} = require('events');
-const os = require('os');
-const {join} = require('path');
-const fs = require('fs');
+const process = require('node:process');
+const {once} = require('node:events');
+const os = require('node:os');
+const {join} = require('node:path');
+const fs = require('node:fs');
 
 const {
     mkdir,
     readFile,
     writeFile,
-} = require('fs/promises');
+} = require('node:fs/promises');
 
-const tryCatch = require('try-catch');
+const {tryCatch} = require('try-catch');
 const {test, stub} = require('supertape');
 const mockRequire = require('mock-require');
 const {read} = require('redzip');
-const tryToCatch = require('try-to-catch');
+const {tryToCatch} = require('try-to-catch');
 
 const remy = require('..');
 
@@ -218,12 +219,10 @@ test('remy: abort', async (t) => {
     const outerPath = join(__dirname, 'fixture', 'hello.zip');
     const innerPath = '/hello/world.txt';
     
-    //const fixtureFile = await readFile(outerPath);
     const rm = remy(`${outerPath}${innerPath}`);
     
     rm.abort();
     await once(rm, 'end');
-    //await writeFile(outerPath, fixtureFile);
     
     t.pass('should abort remove');
     t.end();

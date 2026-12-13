@@ -1,11 +1,12 @@
 {
-    "check-coverage": false,
+    "checkCoverage": false,
     "all": false,
     "exclude": [
         "**/*.spec.js",
+        "**/*.config.*",
         "**/fixture",
-        "test",
-        ".*.{js,mjs}"
+        ".*.{js,mjs}",
+        "test"
     ],
     "branches": 100,
     "lines": 100,

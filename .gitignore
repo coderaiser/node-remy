@@ -1,9 +1,9 @@
-node_modules
-coverage
-npm-debug.log
+*.swp
+*.log
+*.lock
+
 .nyc_output
 .idea
 
-*.swp
-yarn-error.log
+node_modules
 coverage
